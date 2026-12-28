@@ -39,6 +39,13 @@ languages:
     languageName: Русский
     languageCode: "ru-ru"
     weight: 2
+  th:
+    title: Algorithmica ภาษาไทย
+    baseURL: https://th.algorithmica.org
+    contentDir: content/thai
+    languageName: ไทย
+    languageCode: "th-th"
+    weight: 3
 params:
   repo: "https://github.com/algorithmica-org/algorithmica"
   reveal_hugo:

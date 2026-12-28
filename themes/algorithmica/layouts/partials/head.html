@@ -1,22 +1,25 @@
 <head>
+  {{ $home := "/" }}
+  {{ with .Site.LanguagePrefix }}{{ $home = printf "/%s/" . }}{{ end }}
   {{- partial "analytics.html" -}}
 
   <meta charset="utf-8">
 
   {{ $style := resources.Get "style.sass" | toCSS | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
-  <link rel="stylesheet" href="/syntax.css" id="syntax-theme">
+  <link rel="stylesheet" href="{{ $home }}{{ strings.TrimPrefix "/" $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
+  <link rel="stylesheet" href="{{ $home }}syntax.css" id="syntax-theme">
 
   <link rel="stylesheet" type="text/css" href="https://tikzjax.com/v1/fonts.css">
   <script src="https://tikzjax.com/v1/tikzjax.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js"></script>
-  <script src="/scripts/lunr.stemmer.support.min.js"></script>
-  <script src="/scripts/lunr.ru.min.js"></script>
-  <script src="/scripts/lunr.multi.min.js"></script>
+  <script src="{{ $home }}scripts/lunr.stemmer.support.min.js"></script>
+<script src="{{ $home }}scripts/lunr.ru.min.js"></script>
+<script src="{{ $home }}scripts/lunr.th.min.js"></script>
+<script src="{{ $home }}scripts/lunr.multi.min.js"></script>
 
   {{ $dark := resources.Get "dark.sass" | toCSS | minify | fingerprint }}
-  <link rel="stylesheet" id="theme">
+  <link rel="stylesheet" id="theme" data-dark="{{ $home }}{{ strings.TrimPrefix "/" $dark.RelPermalink }}">
 
   <script>
     function toggleSidebar() {
@@ -33,8 +36,8 @@
 
     function switchTheme(theme) {
       console.log("Changing theme:", theme)
-      document.getElementById('theme').href = (theme == 'dark' ? "{{ $dark.RelPermalink }}" : "")
-      document.getElementById('syntax-theme').href = (theme == 'dark' ? '/syntax-dark.css' : '/syntax.css')
+      document.getElementById('theme').href = (theme == 'dark' ? "{{ $home }}{{ strings.TrimPrefix "/" $dark.RelPermalink }}" : "")
+document.getElementById('syntax-theme').href = (theme == 'dark' ? '{{ $home }}syntax-dark.css' : '{{ $home }}syntax.css')
       localStorage.setItem('theme', theme)
     }
 
@@ -52,10 +55,10 @@
 
       if (!index) {
         console.log("Fetching index")
-        const response = await fetch('/searchindex.json')
+        const response = await fetch('{{ $home }}searchindex.json')
         const pages = await response.json()
         index = lunr(function() {
-          this.use(lunr.multiLanguage('en', 'ru'))
+          this.use(lunr.multiLanguage('en', 'ru', 'th'))
           this.field('title', {
             boost: 5
           })
@@ -68,6 +71,7 @@
           }, this)
         })
         console.log("Ready to search")
+        search()
       }
     }
 
@@ -85,6 +89,7 @@
         return
       }
       
+      if (!index) return
       var results = index.search(query)
 
       countDiv.innerHTML = '{{ T "searchCountPrefix" }} <b>' + results.length + '</b> {{ T "searchCountSuffix" }}'

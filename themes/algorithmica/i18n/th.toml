@@ -1,0 +1,35 @@
+[authors]
+other = "ผู้เขียน"
+
+[editors]
+other = "บรรณาธิการ"
+
+[published]
+other = "เผยแพร่"
+
+[updated]
+other = "อัปเดต"
+
+[sections]
+other = "บทความในส่วนนี้"
+
+[search]
+other = "ค้นหาหนังสือเล่มนี้…"
+
+[searchCountPrefix]
+other = "พบ"
+
+[searchCountSuffix]
+other = "หน้า"
+
+[prerequisites]
+other = "เนื้อหาพื้นฐาน"
+
+[translations]
+other = "เวอร์ชันภาษา"
+
+[copyright1]
+other = "ลิขสิทธิ์ 2021–2022 Sergey Slotin"
+
+[copyright2]
+other = "เนื้อหาเผยแพร่ภายใต้ <a href='https://tldrlegal.com/license/creative-commons-attribution-noncommercial-4.0-international-(cc-by-nc-4.0)'>CC BY-NC</a>"

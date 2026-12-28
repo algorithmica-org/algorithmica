@@ -1,0 +1,24 @@
+---
+title: อัลกอริทึมสุ่ม
+weight: 5
+draft: true
+---
+
+## BogoSort
+
+## จุดคงที่
+
+## การอัปเดตค่าต่ำสุด
+
+```cpp
+int m = 1e9, cnt = 0;
+for (int i = 0; i < n; i++)
+    if (a[i] < m)
+        m = i, cnt++;
+```
+
+$O(\log n)$
+
+---
+
+*ที่มาต้นฉบับ: [Russian Algorithmica](https://github.com/algorithmica-org/algorithmica/blob/master/content/russian/cs/complexity/randomized.md) โดย Sergey Slotin / Algorithmica, CC BY-SA 4.0*

@@ -6,6 +6,23 @@ You can contribute via [Prose](https://prose.io/) by clicking on the pencil icon
 
 If you happen to speak Russian, please also read the [contributing guidelines](https://ru.algorithmica.org/contributing/).
 
+## ภาษาไทย
+
+เวอร์ชันภาษาไทยอยู่ที่ [th.algorithmica.org](https://th.algorithmica.org/) และสามารถร่วมเขียนได้ตาม [คู่มือสำหรับผู้ร่วมเขียน](content/thai/contributing.md)
+
+### Loop สำหรับแปลและตรวจทั้งเล่ม
+
+ใช้ Node.js เพื่อ run สคริปต์ `scripts/thai-translation.mjs`:
+
+```sh
+node scripts/thai-translation.mjs inventory
+node scripts/thai-translation.mjs sync-assets
+node scripts/thai-translation.mjs missing
+node scripts/thai-translation.mjs verify
+```
+
+หรือ run `node scripts/thai-translation.mjs loop` เพื่อทำ inventory, sync assets และ verify ในรอบเดียว หลังแก้บทที่ verify พบ ให้ run `loop` อีกครั้งจนกว่า `verified 516/516` และไม่มี issue
+
 ---
 
 Key technical changes from the [previous version](https://github.com/algorithmica-org/articles):

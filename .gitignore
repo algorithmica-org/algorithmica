@@ -3,3 +3,6 @@ resources
 .vscode
 *.lock
 *.csv
+.hugo-tmp/
+.thai-translation-inventory.json
+local-*.log
