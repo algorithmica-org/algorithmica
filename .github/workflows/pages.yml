@@ -1,0 +1,55 @@
+name: Deploy Thai Algorithmica to GitHub Pages
+
+on:
+  push:
+    branches: [thai-edition]
+    paths:
+      - 'content/thai/**'
+      - 'static/**'
+      - 'themes/algorithmica/**'
+      - 'themes/reveal-hugo/**'
+      - 'pages.config.yaml'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Install Hugo Extended
+        run: |
+          curl -fsSL https://github.com/gohugoio/hugo/releases/download/v0.96.0/hugo_extended_0.96.0_linux-amd64.tar.gz -o /tmp/hugo.tar.gz
+          mkdir -p "$RUNNER_TEMP/hugo"
+          tar -xzf /tmp/hugo.tar.gz -C "$RUNNER_TEMP/hugo"
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+          hugo version
+      - name: Build Thai site
+        run: hugo --config pages.config.yaml --gc --minify --destination public
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

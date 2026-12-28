@@ -1,0 +1,42 @@
+baseURL: "https://qwmxjk0.github.io/algorithmica/"
+theme:
+- algorithmica
+- reveal-hugo
+pygmentsUseClasses: true
+outputFormats:
+  Reveal:
+    baseName: index
+    mediaType: text/html
+    isHTML: true
+  SearchIndex:
+    mediaType: application/json
+    baseName: searchindex
+    isPlainText: true
+    notAlternative: true
+outputs:
+  home:
+  - HTML
+  - SearchIndex
+markup:
+  goldmark:
+    footnote: false
+    renderer:
+      unsafe: true
+defaultContentLanguage: th
+defaultContentLanguageInSubdir: false
+sectionPagesMenu: main
+languages:
+  th:
+    title: Algorithmica ภาษาไทย
+    baseURL: "https://qwmxjk0.github.io/algorithmica/"
+    contentDir: content/thai
+    languageName: ไทย
+    languageCode: th-th
+    weight: 1
+params:
+  repo: https://github.com/Qwmxjk0/algorithmica
+  reveal_hugo:
+    slide_number: true
+    transition: none
+    custom_theme: slides.sass
+    custom_theme_compile: true

@@ -1,6 +1,5 @@
 <menu id='menu'>
-  {{ $home := "/" }}
-  {{ with .Site.LanguagePrefix }}{{ $home = printf "/%s/" . }}{{ end }}
+  {{ $home := relURL "/" }}
   {{ $path := "" }}
   {{ with .File }}{{ $path = .Path }}{{ end }}
   <div class='left'>
