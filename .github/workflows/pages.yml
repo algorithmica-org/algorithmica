@@ -34,9 +34,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/hugo"
           tar -xzf /tmp/hugo.tar.gz -C "$RUNNER_TEMP/hugo"
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
-          hugo version
+          "$RUNNER_TEMP/hugo/hugo" version
       - name: Build Thai site
-        run: hugo --config pages.config.yaml --gc --minify --destination public
+        run: |
+          "$RUNNER_TEMP/hugo/hugo" --config pages.config.yaml --gc --minify --destination public
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
